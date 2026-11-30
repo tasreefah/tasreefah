@@ -3035,7 +3035,7 @@ var okC=function(c){return /^#[0-9a-f]{6}$/i.test(c||'')?c:''};
 var tcol=function(h){var m=/^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(h||'');if(!m)return '#fff';var l=(.299*parseInt(m[1],16)+.587*parseInt(m[2],16)+.114*parseInt(m[3],16))/255;return l>.62?'#111':'#fff'};
 var PAL=['#122C4F','#0E7C66','#C9A227','#B3261E','#6A1B9A','#E8590C','#1971C2','#495057'];
 function secList(){var s=ST.secs;if(!s)return [];if(!Array.isArray(s))s=Object.values(s);return s.filter(function(x){return x&&x.n&&x.id}).map(function(x){var c=x.cats;if(c&&!Array.isArray(c))c=Object.values(c);return {id:x.id,n:x.n,col:okC(x.col)||PAL[0],shp:x.shp||'',cats:c||[]}})}
-window.secList=secList;
+window.secList=secList;window.tcol=tcol;
 function secOfCat(id){var l=secList();for(var i=0;i<l.length;i++)if(l[i].cats.indexOf(id)>-1)return l[i];return null}
 window.secOfCat=secOfCat;
 
